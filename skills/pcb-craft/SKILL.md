@@ -1,0 +1,121 @@
+---
+name: pcb-craft
+description: Guides PCB design and review from schematic through fabrication handoff. Use for PCB design rules, layout, routing, silkscreen, DRC, BOM, Gerber, 嘉立创 EDA, or EasyEDA projects.
+disable-model-invocation: true
+---
+
+# PCB Craft
+
+## Operating rule
+
+Treat the PCB as an electrical, mechanical, manufacturing, and maintenance artifact. Work in this order:
+
+1. Read the project brief, source files, board constraints, component data, and manufacturing capability.
+2. List assumptions, unknowns, fixed constraints, and any question that blocks safe progress.
+3. Protect the existing design. Create a version or backup before edits.
+4. Validate symbols, footprints, pin numbers, supplier part numbers, ratings, polarity, and connector orientation.
+5. Draw or review the schematic by functional blocks. Confirm the netlist before placement.
+6. Lock the board outline, slots, mounting holes, connector faces, height limits, and keepouts.
+7. Place connectors and controls first, then the MCU and critical circuits, then power, decoupling, crystal, and general passives.
+8. Route critical paths first. Preserve return paths and use deliberate trace widths, vias, and layer changes.
+9. Add copper pours, stitching vias, silkscreen, polarity marks, pin labels, test points, and assembly notes.
+10. Run schematic checks, PCB DRC, unrouted-net checks, manufacturing checks, and export checks.
+11. Re-open or re-read the saved result. Report evidence, unresolved risks, and artifacts.
+
+Share key decisions and remaining questions after the schematic and placement reviews. When an EDA integration is unavailable, provide the design or review in text and mark the operations that still require the editor.
+
+Do not claim that software checks prove hardware behavior. Separate rule-template limits, design targets, calculated values, and measured results.
+
+## Inputs to request or extract
+
+Use the project files first. Ask only for missing information that affects safety, compatibility, geometry, or production.
+
+- Board function and interfaces
+- Supply inputs, rails, maximum continuous and peak current, and simultaneous loads
+- MCU, clock, critical ICs, connector part numbers, and preferred supplier constraints
+- Board outline, thickness, layers, copper weight, mounting holes, height limits, and connector direction
+- Target manufacturer capability and assembly method
+- Differential interfaces, impedance requirements, sensitive analog paths, high-current paths, and thermal limits
+- Existing schematic, netlist, footprint library, mechanical drawing, firmware pin map, and reference design
+
+For an EasyEDA or JLCEDA project, inspect the installed client and current session before writing. Use the local client's help and API documentation as the authority. Confirm the target project and board identifiers before every write batch. Preserve user-owned sessions and unrelated boards.
+
+## Component and schematic checks
+
+- Prefer parts that can be searched by an official LCSC/JLCPCB number and linked to the official library.
+- Read the datasheet symbol pinout, package drawing, recommended land pattern, polarity, thermal pad, exposed pad, and mechanical keepout.
+- Prefer 0805 for ordinary resistors, capacitors, LEDs, and small fuses when their ratings and assembly method allow it. Keep ICs, crystals, switches, connectors, headers, and power packages in their real packages.
+- Check resistor power, capacitor voltage and bias derating, LED current, fuse hold and trip current, regulator dropout, reverse current, startup behavior, and connector contact ratings.
+- Build a power tree and a worst-case load table. Check protection, backfeed, sequencing, reset, boot straps, clock, logic levels, pull-ups, addresses, alternate functions, and unused pins.
+- Group the schematic by function. Keep input on the left, processing in the center, output on the right, power above, and ground below.
+- Use real net labels for cross-page signals. Wire endpoints must land exactly on pins. Crossings must not create unintended junctions.
+- Check unique designators, hidden pins, no-connect markers, connector order, active-low labels, and repeated net names.
+
+## Layout and routing
+
+### Placement
+
+- Lock the outline, holes, slots, connector envelopes, cable bend space, screws, standoffs, and component height zones before routing.
+- Place connectors and user controls at the edge. Keep the pin order readable from the actual top view.
+- Place the MCU so its dense fanout and critical buses have a short, ordered escape region.
+- Place USB protection next to the connector. Place crystal and load capacitors close to the MCU clock pins. Place every decoupling capacitor next to its assigned power pin.
+- Keep analog inputs, references, and feedback away from amplifier outputs, switch nodes, inductors, and fast buses.
+- Group similar passives with consistent orientation and spacing. Reserve tool access, rework space, and probe space.
+
+### Routing
+
+- Route power, clocks, crystal, USB or other differential pairs, sensitive analog, and high-current paths before ordinary GPIO.
+- Use horizontal, vertical, and 45-degree segments. Avoid acute corners, tiny zigzags, loops, arbitrary detours, duplicated segments, and dangling tracks.
+- Keep bus order, spacing, and breakout direction consistent. Avoid long parallel runs between unrelated noisy nets.
+- Preserve a continuous reference plane. Check return current whenever a signal changes layer or crosses a split, slot, keepout, or copper void.
+- Use as few signal vias as practical. Add nearby ground-return vias where a layer transition needs them. Keep vias away from pads, holes, mask openings, board edges, and mechanical envelopes.
+- Route differential pairs as a pair with consistent geometry, reference layer, width, spacing, and layer changes. Calculate impedance from the actual stackup when impedance matters.
+- Keep the crystal loop short and free of unrelated signals on both layers unless the reference design says otherwise.
+- Rebuild copper after route changes. Remove islands and inspect narrow necks, isolated vias, thermal connections, and broken return paths.
+
+## Default two-layer baseline
+
+Use these as starting targets for a low-voltage MCU board. Replace them when the manufacturer, stackup, datasheet, current, impedance, or safety requirement is stricter.
+
+- Common signal width target 0.18–0.20 mm
+- Reference template minimum width 0.127 mm (5 mil). Confirm the fabrication limit for the selected process
+- Common unlike-net clearance target at least 0.20 mm
+- Reference through via 0.3048 mm nominal hole and 0.508 mm outer pad diameter. Confirm the fabricator's drill and finished-hole conventions
+- Size power trunks from current, voltage drop, copper weight and temperature rise. Include neck-downs, pads and vias
+- Top and bottom GND pours with a deliberate board-edge inset. Refill and remove islands
+- Silkscreen height at least 1.0 mm and stroke at least 0.15 mm. Prefer 1.2 mm height and 0.20 mm stroke when space allows
+- Silkscreen to exposed solder-mask opening target at least 0.25 mm, preferably 0.30 mm
+- Keep hand-solderable small components at least 0.6 mm body-edge spacing when possible. Use the actual courtyard and tool clearance for final checks
+
+For a JLCPCB two-layer template, read the active rule matrix instead of flattening it into one clearance number. Template values may include a 5 mil default minimum track width, a 6 mil differential spacing, a 2 mil solder-mask expansion, and a 10 mil thermal spoke setting. These values are starting configuration fields and do not replace the current manufacturer capability or the project's calculated constraints.
+
+## Silkscreen and interface labeling
+
+- Use editable designator attributes. Keep each designator near its own component and visible after assembly.
+- Check every resistor and capacitor designator individually, including multi-digit references. Do not hide a designator to solve overlap.
+- Label connector pin functions from the real top-view order. Include ground, rails, signal names, polarity, pin 1, shunt position, and default power selection where relevant.
+- Keep polarity, pin-one, reset, boot, mute, USB, power, and warning marks clear. Trim only nonessential outlines when a silkscreen conflict remains.
+- Compare a copper-hidden view, copper-visible view, and silkscreen-over-solder-mask view. Report text-to-pad, text-to-graphic, graphic-to-pad, and board-edge conflicts with locations and measured gaps.
+
+## Verification and delivery
+
+A design is complete only when the evidence is available.
+
+- Schematic ERC or equivalent passes with no unexplained errors or warnings
+- PCB DRC passes with no unexplained violations
+- Unrouted-net or ratsnest count is zero
+- Board outline is closed and unique. Mounting holes and slots have the correct plated or non-plated type
+- Component count, designators, supplier numbers, values, footprints, pin maps, and connected pads match between schematic and PCB
+- Differential pairs and high-current paths meet their project-specific checks
+- Silkscreen, solder mask, paste, copper, drill, courtyard, height, and assembly checks pass
+- Gerber and drill exports are complete and can be opened or parsed
+- BOM is grouped by real supplier number and includes quantity, references, value, manufacturer part, package, and unknown-stock notes
+- Final report separates software checks, calculations, visual review, and physical measurements
+- First-board test plan starts with an unpowered short check, current-limited power-up, rail measurements, temperature, programming, reset, interfaces, and full-load testing
+
+## References
+
+- For the complete Chinese prompt, read [full-pcb-prompt.md](references/full-pcb-prompt.md).
+- For rule definitions and exceptions, read [design-rules.md](references/design-rules.md).
+- For project input, use [project-brief.md](examples/project-brief.md).
+- For final reporting, use [release-report.md](examples/release-report.md).
