@@ -9,7 +9,7 @@
 <p align="center">
   <a href="#安装与使用">安装与使用</a> ·
   <a href="skills/pcb-craft/references/full-pcb-prompt.md">完整中文提示词</a> ·
-  <a href="skills/pcb-craft/references/design-rules.md">设计规则</a> ·
+  <a href="skills/pcb-craft/references/task-prompts.md">专项提示词</a> ·
   <a href="README.en.md">English</a>
 </p>
 
@@ -48,7 +48,14 @@ cp -R "路径/pcb-craft/skills/pcb-craft" .agents/skills/
 
 > 使用 pcb-craft 审查我的双层 MCU 板。保留现有接口和孔位，重点核对 J1 脚序、去耦回路、每个电阻的位号和丝印到阻焊开窗的实际距离。给出带证据的检查报告。
 
-[项目需求模板](skills/pcb-craft/examples/project-brief.md) · [终检报告模板](skills/pcb-craft/examples/release-report.md)
+## 按任务选择资料
+
+| 需要做什么 | 入口 |
+| :--- | :--- |
+| 让 AI 从需求推进到打样交付 | [完整中文提示词](skills/pcb-craft/references/full-pcb-prompt.md) |
+| 只做原理图、布局、布线、评审或 DFM | [10 套专项提示词](skills/pcb-craft/references/task-prompts.md) |
+| 核对叠层阻抗、SI/PI、EMC、安规与拼板分板 | [进阶设计与评审](skills/pcb-craft/references/advanced-design.md) |
+| 填写项目输入、查看阶段示例或提交终检报告 | [需求模板](skills/pcb-craft/examples/project-brief.md) · [传感器板示例](skills/pcb-craft/examples/sensor-board.md) · [报告模板](skills/pcb-craft/examples/release-report.md) |
 
 ## 设计基线
 

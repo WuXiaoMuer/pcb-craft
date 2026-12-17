@@ -1,6 +1,6 @@
 ---
 name: pcb-craft
-description: Guides PCB design and review from schematic through fabrication handoff. Use for PCB design rules, layout, routing, silkscreen, DRC, BOM, Gerber, 嘉立创 EDA, or EasyEDA projects.
+description: Guides PCB design and review from schematic through fabrication handoff. Use for PCB layout, routing, stackup, impedance, SI/PI, EMC, silkscreen, panelization, DFM/DFA, DRC, BOM, Gerber, 嘉立创 EDA, or EasyEDA projects.
 disable-model-invocation: true
 ---
 
@@ -22,7 +22,7 @@ Treat the PCB as an electrical, mechanical, manufacturing, and maintenance artif
 10. Run schematic checks, PCB DRC, unrouted-net checks, manufacturing checks, and export checks.
 11. Re-open or re-read the saved result. Report evidence, unresolved risks, and artifacts.
 
-Share key decisions and remaining questions after the schematic and placement reviews. When an EDA integration is unavailable, provide the design or review in text and mark the operations that still require the editor.
+Review the design brief before schematic work, and review placement before production routing. At each checkpoint report the decision, evidence, open risks and the next step. Pause for unresolved electrical, mechanical or manufacturing constraints that affect the decision. For review-only work, record findings without changing the source. When an EDA integration is unavailable, provide the design or review in text and mark the operations that still require the editor.
 
 Do not claim that software checks prove hardware behavior. Separate rule-template limits, design targets, calculated values, and measured results.
 
@@ -35,6 +35,7 @@ Use the project files first. Ask only for missing information that affects safet
 - MCU, clock, critical ICs, connector part numbers, and preferred supplier constraints
 - Board outline, thickness, layers, copper weight, mounting holes, height limits, and connector direction
 - Target manufacturer capability and assembly method
+- Product environment, applicable standards, panelization and depaneling method, prototype quantity and cost constraints
 - Differential interfaces, impedance requirements, sensitive analog paths, high-current paths, and thermal limits
 - Existing schematic, netlist, footprint library, mechanical drawing, firmware pin map, and reference design
 
@@ -50,6 +51,13 @@ For an EasyEDA or JLCEDA project, inspect the installed client and current sessi
 - Group the schematic by function. Keep input on the left, processing in the center, output on the right, power above, and ground below.
 - Use real net labels for cross-page signals. Wire endpoints must land exactly on pins. Crossings must not create unintended junctions.
 - Check unique designators, hidden pins, no-connect markers, connector order, active-low labels, and repeated net names.
+- Record critical net names, power-domain boundaries and any intentional connection between distinct circuit grounds, chassis ground and protective earth. Add accessible test points or current-measurement links where required.
+
+## Stackup and critical nets
+
+- For each signal layer, record the reference plane and applicable stackup dimensions, copper and dielectric properties from the fabricator. Confirm impedance, tolerance, topology, skew budget and via limitations before routing controlled links.
+- Reserve routing and copper for the power distribution network (PDN) during placement. Review worst-case voltage drop and thermal bottlenecks, switching current loops and decoupling. Use Kelvin sensing where the selected circuit calls for it.
+- For fast interfaces, RF, isolation, fine pitch or assembled panels, use the [advanced design guide](references/advanced-design.md) before fixing layout rules.
 
 ## Layout and routing
 
@@ -64,7 +72,7 @@ For an EasyEDA or JLCEDA project, inspect the installed client and current sessi
 
 ### Routing
 
-- Route power, clocks, crystal, USB or other differential pairs, sensitive analog, and high-current paths before ordinary GPIO.
+- Reserve power paths and reference planes first. Route short, constrained paths (switching loops, clocks, USB or other differential pairs, sensitive analog) before ordinary GPIO.
 - Use horizontal, vertical, and 45-degree segments. Avoid acute corners, tiny zigzags, loops, arbitrary detours, duplicated segments, and dangling tracks.
 - Keep bus order, spacing, and breakout direction consistent. Avoid long parallel runs between unrelated noisy nets.
 - Preserve a continuous reference plane. Check return current whenever a signal changes layer or crosses a split, slot, keepout, or copper void.
@@ -108,6 +116,7 @@ A design is complete only when the evidence is available.
 - Component count, designators, supplier numbers, values, footprints, pin maps, and connected pads match between schematic and PCB
 - Differential pairs and high-current paths meet their project-specific checks
 - Silkscreen, solder mask, paste, copper, drill, courtyard, height, and assembly checks pass
+- Where applicable, verify assembly variant and DNP handling, fiducials, tooling holes, panel rails, router tabs or V-scoring, component clearance and depaneling stress against the chosen process
 - Gerber and drill exports are complete and can be opened or parsed
 - BOM is grouped by real supplier number and includes quantity, references, value, manufacturer part, package, and unknown-stock notes
 - Final report separates software checks, calculations, visual review, and physical measurements
@@ -117,5 +126,8 @@ A design is complete only when the evidence is available.
 
 - For the complete Chinese prompt, read [full-pcb-prompt.md](references/full-pcb-prompt.md).
 - For rule definitions and exceptions, read [design-rules.md](references/design-rules.md).
+- For stackup, impedance, SI/PI, EMC, protection, thermal and panelization checks, read [advanced-design.md](references/advanced-design.md).
+- For copy-ready prompts by task, use [task-prompts.md](references/task-prompts.md).
 - For project input, use [project-brief.md](examples/project-brief.md).
 - For final reporting, use [release-report.md](examples/release-report.md).
+- For a worked example with staged decisions, see [sensor-board.md](examples/sensor-board.md).
