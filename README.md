@@ -1,0 +1,68 @@
+<p align="center">
+  <img src="assets/pcb-craft-banner.svg" alt="PCB Craft — From schematic to fabrication files" width="100%">
+</p>
+
+<h1 align="center">PCB Craft</h1>
+
+<p align="center">面向嘉立创 EDA、EasyEDA 和其他 PCB 工具的设计与审查 Skill。</p>
+
+<p align="center">
+  <a href="#安装与使用">安装与使用</a> ·
+  <a href="skills/pcb-craft/references/full-pcb-prompt.md">完整中文提示词</a> ·
+  <a href="skills/pcb-craft/references/design-rules.md">设计规则</a> ·
+  <a href="README.en.md">English</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/WuXiaoMuer/pcb-craft/actions/workflows/validate.yml"><img src="https://github.com/WuXiaoMuer/pcb-craft/actions/workflows/validate.yml/badge.svg" alt="Validate Skill"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-167665" alt="MIT license"></a>
+</p>
+
+## 从需求到制造文件
+
+![从项目约束到原理图、PCB 布局和终检交付](assets/workflow.svg)
+
+| 阶段 | PCB Craft 帮你检查 |
+| :--- | :--- |
+| **需求与选型** | 电源和负载、结构约束、商城料号、封装与引脚映射 |
+| **原理图** | 分区、网标、供电和去耦、接口脚序、电气检查 |
+| **布局布线** | 接口沿边、短回路、45° 走线、连续地回流和可读丝印 |
+| **终检交付** | DRC、飞线、逐针网表比对、BOM、Gerber 与钻孔 |
+
+## 安装与使用
+
+下载或克隆本仓库，将整个 `skills/pcb-craft` 目录复制到目标项目的 Skill 目录。Codex 使用 `.agents/skills/`，Cursor 使用 `.cursor/skills/`。
+
+```bash
+git clone https://github.com/WuXiaoMuer/pcb-craft.git
+```
+
+例如，在 Codex 项目的根目录运行以下命令，将 `路径` 替换为克隆目录的上一级。
+
+```bash
+mkdir -p .agents/skills
+cp -R "路径/pcb-craft/skills/pcb-craft" .agents/skills/
+```
+
+在对话中显式调用 `$pcb-craft`，也可以直接点名 `pcb-craft`。在仅支持文本的助手中，可复制完整提示词。
+
+> 使用 pcb-craft 审查我的双层 MCU 板。保留现有接口和孔位，重点核对 J1 脚序、去耦回路、每个电阻的位号和丝印到阻焊开窗的实际距离。给出带证据的检查报告。
+
+[项目需求模板](skills/pcb-craft/examples/project-brief.md) · [终检报告模板](skills/pcb-craft/examples/release-report.md)
+
+## 设计基线
+
+| 项目 | 普通低压双层板的起始参考 |
+| :--- | :--- |
+| **信号线** | 优先 0.18–0.20 mm，密集扇出按对应工艺局部收窄 |
+| **异网间距** | 常规铜间距优先 ≥0.20 mm，逐项检查对象类别 |
+| **普通通孔过孔** | 标称孔径 0.3048 mm，焊盘外径 0.508 mm |
+| **丝印** | 字高 ≥1.0 mm，笔画 ≥0.15 mm，到阻焊开窗目标 ≥0.25 mm |
+
+具体数值按叠层、器件手册、板厂选项和计算结果决定。涉及高速、射频、高压或大电流时，为该项目单独建规则。交付报告分别记录软件检查、计算和实板测试状态。[查看规则来源和使用条件](skills/pcb-craft/references/design-rules.md)
+
+## 开发与许可
+
+运行 `python scripts/validate_skill.py` 校验 Skill 元数据、目录内链接和 SVG 格式。GitHub Actions 对每次提交运行同一检查。
+
+欢迎贡献问题复现、规则依据或更清晰的检查示例。[MIT License](LICENSE)
