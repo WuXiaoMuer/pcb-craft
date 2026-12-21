@@ -20,7 +20,7 @@ You can also paste the [complete Chinese design prompt](skills/pcb-craft/referen
 - [Design rules](skills/pcb-craft/references/design-rules.md) with reference dimensions and process limits to verify
 - [Advanced design guide](skills/pcb-craft/references/advanced-design.md) covering stackup, impedance, SI/PI, EMC and panelization
 - [Task-specific prompts](skills/pcb-craft/references/task-prompts.md) and a [worked sensor-board example](skills/pcb-craft/examples/sensor-board.md)
-- [Four-candidate workflow](skills/pcb-craft/references/cumind-workflow.md) with optional CuMind V11 evaluation and a [selection report example](skills/pcb-craft/examples/layout-candidates.md)
+- [Four-candidate workflow](skills/pcb-craft/references/multi-candidate-layout.md) with optional local evaluation and a [selection report example](skills/pcb-craft/examples/layout-candidates.md)
 - [Project brief](skills/pcb-craft/examples/project-brief.md) and [release report](skills/pcb-craft/examples/release-report.md) templates
 
 The baseline dimensions suit a starting review of a low-voltage two-layer MCU board. Confirm the applicable rule set against the actual stackup, electrical requirements, and manufacturer process. Record software checks, calculations, and measurements separately.

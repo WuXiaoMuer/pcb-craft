@@ -1,6 +1,4 @@
-# CuMind V11：四方案布局、同条件试布与选版
-
-本流程融合了 [CuMind V11](https://gitee.com/mcu_ok/cu-mind_-v11) 的 PCB 设计方法。CuMind 是外部本地 PCB 推理工具，上游仓库未声明许可证；PCB Craft 只说明其使用方法与工作流，不打包其代码、模型权重、测试板或原文。需要评分时按上游说明安装，并遵守其条款。
+# 四方案布局、同条件试布与选版
 
 ## 适用范围
 
@@ -9,7 +7,7 @@
 - **局部修改**：只改授权区域，同时复核邻网。
 - **只读审查**：不改工程。
 
-判断优先级固定为：**电气正确性 ＞ 电路性能 ＞ 布局合理性 ＞ 布线效率 ＞ 整齐度**。低优先级的收益不能抵消高优先级的缺陷。Agent 负责电路分析、布局规划、看图与取舍；脚本负责摆位、试布、测量和复查；CuMind 负责评分与诊断。
+判断优先级固定为：**电气正确性 ＞ 电路性能 ＞ 布局合理性 ＞ 布线效率 ＞ 整齐度**。低优先级的收益不能抵消高优先级的缺陷。Agent 负责电路分析、布局规划、看图与取舍；脚本负责摆位、试布、测量和复查；本地评估器负责评分与诊断。
 
 ## 一、建立基线并冻结
 
@@ -47,11 +45,11 @@
 4. 逐层看图后迭代：检查绕行、拥堵、差分分离、参考面切割和额外换层；清除试线、调整模块后重新局部与整板试布。
 5. 无进一步有效改善或预算用尽时，保留最佳可复现版本及剩余问题。
 
-## 五、用 CuMind 统一评估
+## 五、统一评估
 
-### 环境与命令
+### 本地评估器命令（可选）
 
-需要 64 位 Python 3.11；默认 CPU，可选 OpenCL 核显加速（板文件解析与几何计算仍用 CPU）。
+如本机已安装命令行评估器，可固定版本、后端和规则后使用以下命令；选项以本机 `--help` 为准。需要 64 位 Python 3.11；默认 CPU，可选 OpenCL 核显加速（板文件解析与几何计算仍用 CPU）。
 
 ```powershell
 python -m venv .venv
@@ -80,6 +78,14 @@ $board = 'path/to/board.epro2'
 | 方案对比 | `score <after> --baseline <before> --nets …` | `comparison` 中的判定、共同网络与风险变化 |
 
 `--out` 只新建 JSON 文件，不覆盖已有文件；省略时输出到终端。支持 `.epro2`、`.epcb2`、`.epru`、`.eprj3` 及含 `pcb/` 的工程目录，多板工程用 `--board` 指定板名或 ID。只读取已保存的内容。常驻查询可用 `python -m cumind stream <board>`，每行输入一条 JSON（例如 `{"net":"RF_ANT"}`），复用已解析的板数据。
+
+局部通道复查可加 `--channel`（9 个参数：`layer ax ay bx by xmin ymin xmax ymax`，单位 mm），配合 `--access-only --nets <网名…>` 使用。
+
+| 字段 | 常见取值 | 含义 |
+| --- | --- | --- |
+| `admission` | `passExplicit` / `review` / `reject` / `netDiagnosticOnly` | 电气准入状态；`review` 不是通过 |
+| `rankDecision` | `keep` / `preferCandidate` / `tie` / `reject` / `review` | 同板对比排序判定 |
+| `comparison.gate.decision` | `passExplicit` / `review` / `reject` | 候选对比门控 |
 
 ### 读结果的规则
 
