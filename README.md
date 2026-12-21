@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="#安装与使用">安装与使用</a> ·
+  <a href="#四套布局同条件试布你选版">四方案选版</a> ·
   <a href="skills/pcb-craft/references/full-pcb-prompt.md">完整中文提示词</a> ·
   <a href="skills/pcb-craft/references/task-prompts.md">专项提示词</a> ·
   <a href="README.en.md">English</a>
@@ -28,6 +29,16 @@
 | **原理图** | 分区、网标、供电和去耦、接口脚序、电气检查 |
 | **布局布线** | 接口沿边、短回路、45° 走线、连续地回流和可读丝印 |
 | **终检交付** | DRC、飞线、逐针网表比对、BOM、Gerber 与钻孔 |
+
+## 四套布局，同条件试布，你选版
+
+![四套独立布局经过同条件试布、统一评估，由用户选版后正式布线](assets/candidate-flow.svg)
+
+整板新布局或大改布局时，PCB Craft 会先冻结基线，从同一份工程生成四套独立布局：**A 关键链路优先、B 通道优先、C 电源与回流优先、D 空间与装配优先**。四套使用相同规则、路由器和资源预算试布，再统一评估、交你选择；确认后才开始正式布线，不会在选版前覆盖正式工程。
+
+- 优先级固定：**电气正确性 ＞ 电路性能 ＞ 布局合理性 ＞ 布线效率 ＞ 整齐度**。
+- 可在 [CuMind V11](https://gitee.com/mcu_ok/cu-mind_-v11) 辅助下评分和逐网诊断，也可用 EDA 原生 DRC、飞线和实测数据完成同样的对比。
+- 试布铜形与正式工程分开保存；保存后直接解析已写入文件，按实际填充铜复核连通。[查看完整工作流](skills/pcb-craft/references/cumind-workflow.md) · [查看选版示例](skills/pcb-craft/examples/layout-candidates.md)
 
 ## 安装与使用
 
@@ -53,7 +64,8 @@ cp -R "路径/pcb-craft/skills/pcb-craft" .agents/skills/
 | 需要做什么 | 入口 |
 | :--- | :--- |
 | 让 AI 从需求推进到打样交付 | [完整中文提示词](skills/pcb-craft/references/full-pcb-prompt.md) |
-| 只做原理图、布局、布线、评审或 DFM | [10 套专项提示词](skills/pcb-craft/references/task-prompts.md) |
+| 只做原理图、布局、布线、评审或 DFM | [11 套专项提示词](skills/pcb-craft/references/task-prompts.md) |
+| 整板布局想比较多个方案并试布选版 | [四方案工作流](skills/pcb-craft/references/cumind-workflow.md) · [选版输出示例](skills/pcb-craft/examples/layout-candidates.md) |
 | 核对叠层阻抗、SI/PI、EMC、安规与拼板分板 | [进阶设计与评审](skills/pcb-craft/references/advanced-design.md) |
 | 填写项目输入、查看阶段示例或提交终检报告 | [需求模板](skills/pcb-craft/examples/project-brief.md) · [传感器板示例](skills/pcb-craft/examples/sensor-board.md) · [报告模板](skills/pcb-craft/examples/release-report.md) |
 
@@ -73,3 +85,5 @@ cp -R "路径/pcb-craft/skills/pcb-craft" .agents/skills/
 运行 `python scripts/validate_skill.py` 校验 Skill 元数据、目录内链接和 SVG 格式。GitHub Actions 对每次提交运行同一检查。
 
 欢迎贡献问题复现、规则依据或更清晰的检查示例。[MIT License](LICENSE)
+
+四方案流程参考了 [CuMind V11](https://gitee.com/mcu_ok/cu-mind_-v11) 的设计方法；CuMind 为外部项目，上游未声明许可证，本仓库不包含其代码、模型权重或测试板。

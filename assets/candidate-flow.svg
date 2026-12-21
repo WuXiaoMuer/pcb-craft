@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-labelledby="title desc">
+  <title id="title">四方案布局、同条件试布与用户选版</title>
+  <desc id="desc">A、B、C、D 四套独立布局经过同条件试布和统一评估，由用户选版后再正式布线并保存后复核。</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#9bc6bb" opacity=".18"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L8 5L1 9" fill="none" stroke="#e9bf7c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1198" height="238" rx="19" fill="#0a201f" stroke="#375c52" stroke-width="2"/>
+  <rect x="14" y="14" width="1172" height="212" rx="13" fill="url(#dots)"/>
+  <text x="36" y="42" fill="#87c4b5" font-family="Consolas, monospace" font-size="15" letter-spacing="2">FOUR CANDIDATES / ONE SELECTION</text>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="18" font-weight="bold" fill="#edfff8">
+    <rect x="36" y="62" width="84" height="74" rx="9" fill="#10332e" stroke="#e9bf7c" stroke-width="2"/>
+    <text x="78" y="93" text-anchor="middle" font-size="23" fill="#e9bf7c">A</text>
+    <text x="78" y="119" text-anchor="middle" font-size="15" fill="#cfe6df">关键链路</text>
+    <rect x="132" y="62" width="84" height="74" rx="9" fill="#10332e" stroke="#74b6a3" stroke-width="2"/>
+    <text x="174" y="93" text-anchor="middle" font-size="23" fill="#e9bf7c">B</text>
+    <text x="174" y="119" text-anchor="middle" font-size="15" fill="#cfe6df">通道优先</text>
+    <rect x="228" y="62" width="84" height="74" rx="9" fill="#10332e" stroke="#74b6a3" stroke-width="2"/>
+    <text x="270" y="93" text-anchor="middle" font-size="23" fill="#e9bf7c">C</text>
+    <text x="270" y="119" text-anchor="middle" font-size="15" fill="#cfe6df">电源回流</text>
+    <rect x="324" y="62" width="84" height="74" rx="9" fill="#10332e" stroke="#74b6a3" stroke-width="2"/>
+    <text x="366" y="93" text-anchor="middle" font-size="23" fill="#e9bf7c">D</text>
+    <text x="366" y="119" text-anchor="middle" font-size="15" fill="#cfe6df">空间装配</text>
+  </g>
+  <g fill="none" stroke="#e9bf7c" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M424 99H452"/>
+    <path d="M612 99H640"/>
+    <path d="M794 99H822"/>
+    <path d="M972 99H1000"/>
+  </g>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" text-anchor="middle">
+    <rect x="460" y="60" width="146" height="78" rx="10" fill="#0f2d29" stroke="#74b6a3" stroke-width="2"/>
+    <text x="533" y="93" font-size="18" font-weight="bold" fill="#edfff8">同条件试布</text>
+    <text x="533" y="119" font-size="13" fill="#b9d5cc">统一规则 · 统一预算</text>
+    <rect x="648" y="60" width="140" height="78" rx="10" fill="#0f2d29" stroke="#74b6a3" stroke-width="2"/>
+    <text x="718" y="93" font-size="18" font-weight="bold" fill="#edfff8">统一评估</text>
+    <text x="718" y="119" font-size="13" fill="#b9d5cc">先看电气与真实铜形</text>
+    <rect x="830" y="60" width="136" height="78" rx="10" fill="#173f35" stroke="#e9bf7c" stroke-width="2"/>
+    <text x="898" y="93" font-size="18" font-weight="bold" fill="#ffe3b0">你选版</text>
+    <text x="898" y="119" font-size="13" fill="#d9ead9">推荐不等于确认</text>
+    <rect x="1008" y="60" width="156" height="78" rx="10" fill="#0f2d29" stroke="#74b6a3" stroke-width="2"/>
+    <text x="1086" y="93" font-size="18" font-weight="bold" fill="#edfff8">正式布线</text>
+    <text x="1086" y="119" font-size="13" fill="#b9d5cc">保存后解析复核</text>
+  </g>
+  <text x="600" y="188" text-anchor="middle" fill="#9fc5ba" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="14">优先级：电气正确性 ＞ 电路性能 ＞ 布局合理性 ＞ 布线效率 ＞ 整齐度</text>
+</svg>

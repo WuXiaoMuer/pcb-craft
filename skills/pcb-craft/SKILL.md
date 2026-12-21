@@ -1,6 +1,6 @@
 ---
 name: pcb-craft
-description: Guides PCB design and review from schematic through fabrication handoff. Use for PCB layout, routing, stackup, impedance, SI/PI, EMC, silkscreen, panelization, DFM/DFA, DRC, BOM, Gerber, 嘉立创 EDA, or EasyEDA projects.
+description: Guides PCB design and review from schematic through fabrication handoff, including four-candidate layout, trial routing, unified evaluation, and user selection. Use for PCB layout, routing, stackup, impedance, SI/PI, EMC, silkscreen, panelization, DFM/DFA, DRC, BOM, Gerber, CuMind, 嘉立创 EDA, or EasyEDA projects.
 disable-model-invocation: true
 ---
 
@@ -16,7 +16,7 @@ Treat the PCB as an electrical, mechanical, manufacturing, and maintenance artif
 4. Validate symbols, footprints, pin numbers, supplier part numbers, ratings, polarity, and connector orientation.
 5. Draw or review the schematic by functional blocks. Confirm the netlist before placement.
 6. Lock the board outline, slots, mounting holes, connector faces, height limits, and keepouts.
-7. Place connectors and controls first, then the MCU and critical circuits, then power, decoupling, crystal, and general passives.
+7. Place connectors and controls first, then the MCU and critical circuits, then power, decoupling, crystal, and general passives. For a new whole-board layout or a major rearrangement, run the four-candidate workflow in [cumind-workflow.md](references/cumind-workflow.md) and let the user choose before formal routing.
 8. Route critical paths first. Preserve return paths and use deliberate trace widths, vias, and layer changes.
 9. Add copper pours, stitching vias, silkscreen, polarity marks, pin labels, test points, and assembly notes.
 10. Run schematic checks, PCB DRC, unrouted-net checks, manufacturing checks, and export checks.
@@ -25,6 +25,8 @@ Treat the PCB as an electrical, mechanical, manufacturing, and maintenance artif
 Review the design brief before schematic work, and review placement before production routing. At each checkpoint report the decision, evidence, open risks and the next step. Pause for unresolved electrical, mechanical or manufacturing constraints that affect the decision. For review-only work, record findings without changing the source. When an EDA integration is unavailable, provide the design or review in text and mark the operations that still require the editor.
 
 Do not claim that software checks prove hardware behavior. Separate rule-template limits, design targets, calculated values, and measured results.
+
+When two goals conflict, resolve them in this order: **electrical correctness > circuit performance > placement rationality > routing efficiency > neatness**. A gain at a lower level never excuses a defect at a higher level.
 
 ## Inputs to request or extract
 
@@ -59,6 +61,19 @@ For an EasyEDA or JLCEDA project, inspect the installed client and current sessi
 - Reserve routing and copper for the power distribution network (PDN) during placement. Review worst-case voltage drop and thermal bottlenecks, switching current loops and decoupling. Use Kelvin sensing where the selected circuit calls for it.
 - For fast interfaces, RF, isolation, fine pitch or assembled panels, use the [advanced design guide](references/advanced-design.md) before fixing layout rules.
 
+## Multi-candidate layout with trial routing
+
+Use this flow for a new whole-board placement or a major rearrangement. A confirmed placement goes directly to formal routing; a local repair touches only the authorized region and checks its neighbors; a read-only review does not edit the project.
+
+1. **Freeze the baseline.** Back up the project and record file fingerprints, PCB ID, components, pin nets, outline, stackup, rules, keepouts and fixed parts. Fixed parts keep position, rotation, side and lock state. Verify the schematic-to-PCB netlist and record pre-existing conflicts before changing anything.
+2. **Build four independent candidates A/B/C/D** from the same baseline. Keep fixed copper and protected routes; clear other old routing and temporary copper in each copy. A: critical-link first. B: channel and fanout first. C: power and return first. D: space and assembly first. All must satisfy electrical and mechanical constraints. Deduplicate by functional-block arrangement, key-part orientation or side, and main channel topology. Moving a few passives, changing route order, or random scattering is not a new layout. If fewer than four valid candidates exist, report the count, blockers and what could be relaxed; do not unlock constraints yourself.
+3. **Place and trial-route block by block.** Check the real top and bottom views and local crops after each change: bodies, pads, silkscreen, mating and board edge. In a copy, trial-route a module's internal nets and cross-block entrances, starting with bare pads, then adding vias and neighbors. Move or rotate the blocking part, or remove and reorder earlier nets; clear trial copper and retry.
+4. **Trial-route whole boards.** Start each candidate from its clean unrouted copy with the same rules, router, resource budget and second-pass opportunity. By default run three start orders per candidate, each with one additional pass; include any comparable baseline. Record every round, keep the best real copy and the per-round average. Never splice the best metrics from different rounds into one result.
+5. **Evaluate under identical conditions.** Fix tool version, backend and rules. Use CuMind when available, or an equivalent documented evaluator. Read electrical admission and actual copper first, then placement order, routing quality and per-net diagnostics. Missing evidence is unknown, not a pass. Compare line length, detours and vias only on nets that are routed in both candidates; report signal, power, ground and microvia counts separately and keep required return and thermal vias. Check gate or rejection fields; do not use rejected routes. See [cumind-workflow.md](references/cumind-workflow.md) for commands and output fields.
+6. **Stop for selection.** Provide same-scale top, mirrored bottom, key local and layer views plus the unrouted projects. A comparison table lists structural differences, best and average completion, missing branches, critical links, vias, scores and risks, with a recommendation. The user picks A/B/C/D or requests a combination or change. A recommendation is not approval. Re-run trial routing after changing a candidate. Keep trial copper separate from the formal project and do not overwrite the formal project before selection.
+
+CuMind is an optional external tool; its code, weights and license are not bundled here. Without it, use the same four-candidate protocol with native DRC, ratline counts and measured routing data, and mark predictive scores as unavailable.
+
 ## Layout and routing
 
 ### Placement
@@ -80,6 +95,14 @@ For an EasyEDA or JLCEDA project, inspect the installed client and current sessi
 - Route differential pairs as a pair with consistent geometry, reference layer, width, spacing, and layer changes. Calculate impedance from the actual stackup when impedance matters.
 - Keep the crystal loop short and free of unrelated signals on both layers unless the reference design says otherwise.
 - Rebuild copper after route changes. Remove islands and inspect narrow necks, isolated vias, thermal connections, and broken return paths.
+
+### Formal routing and specialist passes
+
+- Start formal routing from the selected clean placement, with the selected file fingerprint recorded and the formal project confirmed unmodified by other work.
+- **DC/DC copper:** tighten the high-di/dt input-capacitor, switch and inductor loop per the actual topology and IC reference layout. Use a short, wide polygon from SW to the inductor while limiting the switch-node copper area. Check input bypass, bootstrap, output current path and feedback sensing away from switching noise.
+- **MCU crystal:** verify oscillator pins, crystal orientation and load capacitors. Prefer same-layer short connections and nearby ground return. Check stubs, vias, adjacent-layer coupling and the reference ground.
+- **High-speed, RF and remaining nets:** route to the actual impedance, timing and clearance constraints. For differential pairs, secure same-layer pairing and return path first, then tune length. Complete ordinary signals, power and ground.
+- After each routing change, compare the target net, its neighbors and protected nets. If a connection is lost, a short or clearance violation appears, or key performance regresses, roll back and reroute. If a confirmed part must move, return to placement refinement and user review.
 
 ## Default two-layer baseline
 
@@ -117,6 +140,7 @@ A design is complete only when the evidence is available.
 - Differential pairs and high-current paths meet their project-specific checks
 - Silkscreen, solder mask, paste, copper, drill, courtyard, height, and assembly checks pass
 - Where applicable, verify assembly variant and DNP handling, fiducials, tooling holes, panel rails, router tabs or V-scoring, component clearance and depaneling stress against the chosen process
+- Rebuild pours and check connectivity through the actual filled copper, track width, pads and via layer spans in both directions. A pour outline does not prove electrical connection. After saving, re-parse the written file and verify key copper, vias and pin nets; if segments are missing, keep the failed version, list net, layer, coordinates and affected pads, fix and recheck
 - Gerber and drill exports are complete and can be opened or parsed
 - BOM is grouped by real supplier number and includes quantity, references, value, manufacturer part, package, and unknown-stock notes
 - Final report separates software checks, calculations, visual review, and physical measurements
@@ -127,7 +151,9 @@ A design is complete only when the evidence is available.
 - For the complete Chinese prompt, read [full-pcb-prompt.md](references/full-pcb-prompt.md).
 - For rule definitions and exceptions, read [design-rules.md](references/design-rules.md).
 - For stackup, impedance, SI/PI, EMC, protection, thermal and panelization checks, read [advanced-design.md](references/advanced-design.md).
+- For the four-candidate layout, trial-routing, CuMind evaluation and selection protocol, read [cumind-workflow.md](references/cumind-workflow.md).
 - For copy-ready prompts by task, use [task-prompts.md](references/task-prompts.md).
 - For project input, use [project-brief.md](examples/project-brief.md).
 - For final reporting, use [release-report.md](examples/release-report.md).
 - For a worked example with staged decisions, see [sensor-board.md](examples/sensor-board.md).
+- For candidate comparison and selection output, see [layout-candidates.md](examples/layout-candidates.md).
