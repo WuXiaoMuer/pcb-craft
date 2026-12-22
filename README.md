@@ -67,6 +67,7 @@ cp -R "路径/pcb-craft/skills/pcb-craft" .agents/skills/
 | 只做原理图、布局、布线、评审或 DFM | [11 套专项提示词](skills/pcb-craft/references/task-prompts.md) |
 | 整板布局想比较多个方案并试布选版 | [四方案工作流](skills/pcb-craft/references/multi-candidate-layout.md) · [选版输出示例](skills/pcb-craft/examples/layout-candidates.md) |
 | 核对叠层阻抗、SI/PI、EMC、安规与拼板分板 | [进阶设计与评审](skills/pcb-craft/references/advanced-design.md) |
+| 查看规则示意图 | [设计规则图解](skills/pcb-craft/references/design-rule-figures.md) |
 | 填写项目输入、查看阶段示例或提交终检报告 | [需求模板](skills/pcb-craft/examples/project-brief.md) · [传感器板示例](skills/pcb-craft/examples/sensor-board.md) · [报告模板](skills/pcb-craft/examples/release-report.md) |
 
 ## 设计基线
@@ -79,6 +80,12 @@ cp -R "路径/pcb-craft/skills/pcb-craft" .agents/skills/
 | **丝印** | 字高 ≥1.0 mm，笔画 ≥0.15 mm，到阻焊开窗目标 ≥0.25 mm |
 
 具体数值按叠层、器件手册、板厂选项和计算结果决定。涉及高速、射频、高压或大电流时，为该项目单独建规则。交付报告分别记录软件检查、计算和实板测试状态。[查看规则来源和使用条件](skills/pcb-craft/references/design-rules.md)
+
+## 设计规则图解
+
+![设计规则示意图总览](skills/pcb-craft/assets/rule-figures/overview.png)
+
+布线、过孔与焊盘、板边拼板、阻焊、接地与 EMI 的对照示意图见 [设计规则图解](skills/pcb-craft/references/design-rule-figures.md)。示意图为原创重绘、无水印，不按实际比例；数值须按板厂能力、器件手册与适用标准复核。
 
 ## 开发与许可
 

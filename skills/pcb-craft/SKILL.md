@@ -150,6 +150,7 @@ A design is complete only when the evidence is available.
 
 - For the complete Chinese prompt, read [full-pcb-prompt.md](references/full-pcb-prompt.md).
 - For rule definitions and exceptions, read [design-rules.md](references/design-rules.md).
+- For illustrated rule figures, read [design-rule-figures.md](references/design-rule-figures.md).
 - For stackup, impedance, SI/PI, EMC, protection, thermal and panelization checks, read [advanced-design.md](references/advanced-design.md).
 - For the four-candidate layout, trial-routing, evaluation and selection protocol, read [multi-candidate-layout.md](references/multi-candidate-layout.md).
 - For copy-ready prompts by task, use [task-prompts.md](references/task-prompts.md).

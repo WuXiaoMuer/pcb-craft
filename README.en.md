@@ -18,6 +18,7 @@ You can also paste the [complete Chinese design prompt](skills/pcb-craft/referen
 
 - [Skill instructions](skills/pcb-craft/SKILL.md) for schematic, layout and fabrication review
 - [Design rules](skills/pcb-craft/references/design-rules.md) with reference dimensions and process limits to verify
+- [Rule figures](skills/pcb-craft/references/design-rule-figures.md) with watermark-free illustrations of the rule set
 - [Advanced design guide](skills/pcb-craft/references/advanced-design.md) covering stackup, impedance, SI/PI, EMC and panelization
 - [Task-specific prompts](skills/pcb-craft/references/task-prompts.md) and a [worked sensor-board example](skills/pcb-craft/examples/sensor-board.md)
 - [Four-candidate workflow](skills/pcb-craft/references/multi-candidate-layout.md) with optional local evaluation and a [selection report example](skills/pcb-craft/examples/layout-candidates.md)
